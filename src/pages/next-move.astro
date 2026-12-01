@@ -1,10 +1,7 @@
 ---
 // ─── Links: paste the real URLs here ────────────────────────────────────────
-// €29 Next Move Playbook: Stripe checkout.
+// €39 Next Move Playbook: Stripe checkout.
 const PLAYBOOK_URL = 'https://buy.stripe.com/6oUeVd8rQ3vl9Ycerg4ow00';
-// €150 Bold Move Session: Stripe checkout.
-// Booking link: https://cal.com/katemas/the-bold-move-session
-const SESSION_URL = 'https://buy.stripe.com/3cI6oH9vU0j9gmA4QG4ow01';
 // ────────────────────────────────────────────────────────────────────────────
 
 // Same self-hosted fonts as the rest of the site (see src/styles/global.css)
@@ -123,14 +120,13 @@ const faqs = [
     {
         q: 'Do I need to use AI?',
         a: [
-            "I'd strongly encourage you to start with your own brain and bring in AI later. The CV Reset Kit that comes with the session has prompts that work in Claude, ChatGPT or any AI assistant, if you want them."
+            "I'd strongly encourage you to start with your own brain and bring in AI later."
         ]
     },
     {
         q: "What if it's not for me?",
         a: [
-            'The Next Move Playbook: you can request a refund within 14 days of purchase.',
-            'The Bold Move Session: a full refund if you cancel up to 48 hours before your session, and one free reschedule.'
+            'You can request a refund within 14 days of purchase of the Next Move Playbook.'
         ]
     }
 ];
@@ -164,7 +160,7 @@ const faqs = [
                     </p>
                     <div class="btn-row">
                         <a href="#offer" class="btn btn-solid btn-hero"
-                            >Get the Playbook · €29&nbsp;→</a
+                            >Get the Playbook&nbsp;→</a
                         >
                     </div>
                 </div>
@@ -286,18 +282,14 @@ const faqs = [
         <!-- 7. Offer -->
         <section id="offer" class="section" aria-labelledby="offer-title">
             <div class="wrap">
-                <p class="kicker">Black Friday week · 20–30 November</p>
-                <h2 id="offer-title">Two ways in.</h2>
-                <div class="offer-grid">
-                    <article class="offer-card offer-a">
+                <h2 id="offer-title">Get the Playbook.</h2>
+                <article class="offer-card">
+                    <div class="offer-copy">
                         <h3>The Next Move Playbook</h3>
                         <p class="offer-sub">
                             Do it on your own, at your own pace.
                         </p>
-                        <p class="price">
-                            €29
-                            <span class="price-was">€39 after 30 November</span>
-                        </p>
+                        <p class="price">€39</p>
                         <ul class="offer-list">
                             <li>The 30-page Next Move Playbook worksheet</li>
                             <li>About 100 minutes, in one sitting or three</li>
@@ -307,67 +299,32 @@ const faqs = [
                                 redo next time you're at a crossroads
                             </li>
                         </ul>
-                        <div class="preview">
-                            <p class="preview-label">Peek inside</p>
-                            <ul class="preview-grid" role="list">
-                                {previewPages.map((pg, i) => <li>
-                                    <button
-                                        type="button"
-                                        class="preview-thumb"
-                                        data-preview-index={i}
-                                        aria-label={`Open preview: ${pg.alt}`}
-                                    >
-                                        <Image
-                                            src={pg.src}
-                                            alt=""
-                                            width={240}
-                                            format="webp"
-                                            loading="lazy"
-                                        />
-                                    </button>
-                                </li>)}
-                            </ul>
-                        </div>
                         <a href={PLAYBOOK_URL} class="btn btn-solid btn-block"
-                            >Get the Playbook · €29</a
+                            >Get the Playbook · €39</a
                         >
-                    </article>
-
-                    <article class="offer-card offer-b">
-                        <div class="offer-head">
-                            <h3>The Bold Move Session</h3>
-                            <span class="badge">Only 5 spots</span>
-                        </div>
-                        <p class="offer-sub">
-                            For when your pace doesn't allow second-guessing.
-                        </p>
-                        <p class="price">
-                            €150 <span class="price-was">instead of €180</span>
-                        </p>
-                        <ul class="offer-list">
-                            <li>The 30-page Next Move Playbook worksheet</li>
-                            <li>
-                                A 70-minute 1:1 with me. You fill in Parts 0–3
-                                first, so we spend our time on what you found,
-                                not on filling in boxes.
-                            </li>
-                            <li>
-                                We pressure-test your direction, sharpen your
-                                one-liner, and pick your first 10 targets and
-                                the exact messages to send
-                            </li>
-                            <li>
-                                <strong>Bonus: the CV Reset Kit.</strong> Six AI
-                                prompts, including a CV Checker, that sharpen
-                                your CV without making it sound like everyone
-                                else's
-                            </li>
+                    </div>
+                    <div class="preview">
+                        <p class="preview-label">Peek inside</p>
+                        <ul class="preview-grid" role="list">
+                            {previewPages.map((pg, i) => <li>
+                                <button
+                                    type="button"
+                                    class="preview-thumb"
+                                    data-preview-index={i}
+                                    aria-label={`Open preview: ${pg.alt}`}
+                                >
+                                    <Image
+                                        src={pg.src}
+                                        alt=""
+                                        width={480}
+                                        format="webp"
+                                        loading="lazy"
+                                    />
+                                </button>
+                            </li>)}
                         </ul>
-                        <a href={SESSION_URL} class="btn btn-light btn-block"
-                            >Book your spot · €150</a
-                        >
-                    </article>
-                </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -489,16 +446,9 @@ const faqs = [
             <div class="wrap">
                 <div class="cta-panel">
                     <h2 id="cta-title">Stop spinning. Start aiming.</h2>
-                    <p>
-                        5 session spots this round. Black Friday week ends 30
-                        November.
-                    </p>
                     <div class="btn-row btn-row-center">
                         <a href={PLAYBOOK_URL} class="btn btn-light"
-                            >Get the Playbook · €29</a
-                        >
-                        <a href={SESSION_URL} class="btn btn-ghost-light"
-                            >Book the Bold Move Session · €150</a
+                            >Get the Playbook · €39</a
                         >
                     </div>
                 </div>
@@ -766,15 +716,6 @@ const faqs = [
     .btn-light:hover {
         background: var(--on-blue-muted);
         color: var(--navy);
-    }
-
-    .btn-ghost-light {
-        border-color: var(--white);
-        color: var(--white);
-    }
-    .btn-ghost-light:hover {
-        background: var(--white);
-        color: var(--blue);
     }
 
     .btn-block {
@@ -1082,49 +1023,33 @@ const faqs = [
     }
 
     /* 7. Offer */
-    .offer-grid {
+    .offer-card {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 56px;
         margin-top: 40px;
-        align-items: stretch;
+        border-radius: 28px;
+        padding: 40px;
+        background: var(--white);
+        border: 2px solid var(--blue);
     }
 
     @media (max-width: 800px) {
-        .offer-grid {
+        .offer-card {
             grid-template-columns: 1fr;
+            gap: 36px;
         }
     }
 
-    .offer-card {
+    .offer-copy {
         display: flex;
         flex-direction: column;
-        border-radius: 28px;
-        padding: 40px;
     }
 
     @media (max-width: 480px) {
         .offer-card {
             padding: 28px 24px;
         }
-    }
-
-    .offer-a {
-        background: var(--white);
-        border: 2px solid var(--blue);
-    }
-
-    .offer-b {
-        background: var(--blue);
-        border: 2px solid var(--blue);
-        color: var(--white);
-    }
-
-    .offer-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
     }
 
     .offer-card h3 {
@@ -1139,39 +1064,11 @@ const faqs = [
         color: var(--muted);
     }
 
-    .offer-b .offer-sub {
-        color: var(--on-blue-soft);
-    }
-
-    .badge {
-        flex-shrink: 0;
-        background: var(--sky);
-        color: var(--navy);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        border-radius: 999px;
-        padding: 4px 10px;
-        white-space: nowrap;
-    }
-
     .price {
         font-family: var(--font-display);
         font-size: 44px;
         line-height: 1;
         margin: 28px 0;
-    }
-
-    .price-was {
-        font-family: var(--font-body);
-        font-size: 16px;
-        color: var(--on-blue-soft);
-        margin-left: 8px;
-    }
-
-    .offer-a .price-was {
-        color: var(--muted);
     }
 
     .offer-list {
@@ -1184,16 +1081,8 @@ const faqs = [
         margin-top: 12px;
     }
 
-    .offer-b .offer-list li::marker {
-        color: var(--sky);
-    }
-
     .offer-card .btn-block {
         margin-top: auto;
-    }
-
-    .preview {
-        margin-bottom: 36px;
     }
 
     .preview-label {
@@ -1207,8 +1096,8 @@ const faqs = [
 
     .preview-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
     }
 
     .preview-thumb {
@@ -1431,8 +1320,7 @@ const faqs = [
         }
     }
 
-    .cta-panel p {
-        color: var(--on-blue-muted);
-        margin-bottom: 36px;
+    .cta-panel .btn-row {
+        margin-top: 32px;
     }
 </style>
