@@ -155,13 +155,21 @@ Open Graph and Twitter card tags. Pages can pass `image`/`imageAlt` (an imported
 
 ### Services Page (`services.astro`)
 
-Three 1:1 coaching packages in a 3-column grid:
+Two 1:1 coaching packages side by side, with a one-off session below. Prices are
+deliberately not shown on the site:
 
-- **The Pivot Program** — 3 months, 6 sessions, €610 (most popular, blue card)
-- **The Clarity Program** — 4 weeks, 4 sessions, €430
-- **No Strings Attached** — single 70-min session, €120
+- **Starter Pack** — 1.5 months, 3 sessions (80 + 2 × 60 min)
+- **Growth Pack** — 3 months, 6 sessions (80 + 5 × 60 min) plus 2 × 30-min
+  check-ins (blue card)
+- **Strategy hour** — single 80-min session, brief needed beforehand
 
 Followed by a client quote section and Corporate Training section.
+
+### Gift Cards (`gift-cards.astro`)
+
+Fixed amounts with one Stripe payment link each, set in `giftCards` at the top
+of the page. A card with an empty `url` falls back to an email order. The PDF
+templates (`gift-card-pdfs/`) stay out of git because this repo is public.
 
 ### Astro Configuration
 

@@ -7,5 +7,10 @@ export const products = [
         name: 'The Next Move Playbook',
         tagline: 'For job seekers that are hearing nothing back',
         href: '/next-move'
+    },
+    {
+        name: 'Gift cards',
+        tagline: 'Career coaching for someone in the messy middle',
+        href: '/gift-cards'
     }
 ];

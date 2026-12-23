@@ -1,0 +1,319 @@
+---
+// ─── Gift cards: amounts and Stripe payment links ───────────────────────────
+// Paste each Stripe payment link into `url`. While a `url` is empty, that
+// card's button opens an email to Kate instead, so it never leads nowhere.
+const giftCards = [
+    {
+        amount: 100,
+        title: 'The nudge',
+        text: "A little something towards any package. It won't cover a full session on its own, so they pay the rest.",
+        url: 'https://buy.stripe.com/4gMeVd4bA4zpc6k0Aq4ow04'
+    },
+    {
+        amount: 180,
+        title: 'The push',
+        text: 'One full 80-minute Strategy hour, for the friend who keeps saying "I should do something about work".',
+        url: 'https://buy.stripe.com/eVq00j0Zo5Dtb2g82S4ow05',
+        featured: true
+    },
+    {
+        amount: 250,
+        title: 'The real move',
+        text: 'A generous contribution to a longer package, for someone in the middle of a big change.',
+        url: 'https://buy.stripe.com/7sY9AT4bAe9Zb2g82S4ow06'
+    }
+];
+const VALID_MONTHS = 12;
+// ────────────────────────────────────────────────────────────────────────────
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HandNote from '../components/HandNote.astro';
+import Scribble from '../components/Scribble.astro';
+
+const cards = giftCards.map((card) => ({
+    ...card,
+    href:
+        card.url ||
+        `mailto:hello@katemas.me?subject=${encodeURIComponent(`Gift card: €${card.amount}`)}`,
+    label: card.url
+        ? `Choose the €${card.amount} card`
+        : `Order the €${card.amount} card by email`
+}));
+
+const steps = [
+    {
+        title: 'You pick an amount',
+        text: giftCards.every((card) => card.url)
+            ? 'Pay securely online through Stripe.'
+            : "Email me the amount and I'll send you a payment link."
+    },
+    {
+        title: 'I email you the gift card',
+        text: 'You get a PDF within two working days, with their name and yours on it. Forward it or print it.'
+    },
+    {
+        title: 'They book a call',
+        text: 'They book a free 30-min clarity call. We decide on the best way to proceed, and I take the card off the final price.'
+    }
+];
+
+const faqs = [
+    {
+        q: 'What can a gift card be used for?',
+        a: 'Any of my 1-to-1 coaching packages, from a single session to a few months of working together.'
+    },
+    {
+        q: 'What if the package costs more than the card?',
+        a: "The card comes off the price and they pay the difference. If it costs less, I keep the balance for them until it's used or the card expires."
+    },
+    {
+        q: 'How long is it valid?',
+        a: `${VALID_MONTHS} months from the day you buy it. It can't be exchanged for cash.`
+    },
+    {
+        q: "What if we're not a good fit?",
+        a: "That's what the clarity call is for. It's free and doesn't use up any of the card."
+    },
+    {
+        q: 'Can I get a refund?',
+        a: "Yes, within 14 days of buying it, as long as the card hasn't been used. Email me at hello@katemas.me."
+    }
+];
+---
+
+<BaseLayout
+    title="Career Coaching Gift Cards — Kate Mas from Messy Careers"
+    description="Give someone career coaching with Kate Mas. Pick a card, get a PDF by email with their name on it, and they can use it towards any 1-to-1 coaching package."
+>
+    <!-- Hero -->
+    <section class="py-12 sm:py-16 md:py-20 overflow-hidden">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div
+                class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center"
+            >
+                <div>
+                    <p
+                        class="font-sans text-xs font-bold uppercase tracking-wider text-primary mb-4"
+                    >
+                        Gift cards
+                    </p>
+                    <h1
+                        class="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground leading-tight mb-6"
+                    >
+                        For someone in the
+                        <Scribble delay={0.4}>messy middle</Scribble>
+                    </h1>
+                    <p
+                        class="font-sans text-base sm:text-lg text-muted-foreground leading-relaxed mb-8"
+                    >
+                        You know someone who's stuck, restless or between two
+                        versions of their career. You can't fix it for them. You
+                        can give them time with a coach to work it out.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+                        <a href="#choose" class="btn-primary"
+                            >Choose a gift card</a
+                        >
+                        <a href="#redeem" class="link-arrow"
+                            >I have a gift card
+                            <span aria-hidden="true">→</span></a
+                        >
+                    </div>
+                </div>
+
+                <!-- Illustration of the card -->
+                <div class="max-w-md w-full mx-auto" aria-hidden="true">
+                    <div class="gift-card">
+                        <div class="flex items-start justify-between gap-4">
+                            <img
+                                src="/favicon.svg"
+                                alt=""
+                                class="h-6 sm:h-7 w-auto brightness-0 invert"
+                            />
+                            <span
+                                class="font-sans text-xs font-bold uppercase tracking-wider text-secondary"
+                                >Gift card</span
+                            >
+                        </div>
+                        <p
+                            class="font-accent text-2xl sm:text-3xl text-white leading-snug"
+                        >
+                            Clarity for the career<br />you're building.
+                        </p>
+                    </div>
+                    <div class="mt-9 text-right">
+                        <HandNote rotate={-3} delay={0.6} class="text-primary"
+                            >no wrapping required</HandNote
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amounts -->
+    <section
+        id="choose"
+        class="scroll-mt-16 py-16 sm:py-20 md:py-24 bg-primary text-primary-foreground"
+    >
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-serif text-3xl sm:text-4xl mb-4">
+                    Choose a gift card
+                </h2>
+                <p
+                    class="font-sans text-base sm:text-lg text-primary-foreground/80 max-w-2xl mb-10 sm:mb-12"
+                >
+                    Every card works towards any 1-to-1 package with me. Go
+                    bigger than The nudge and it becomes a significant discount.
+                </p>
+                <ul class="grid md:grid-cols-3 gap-4 sm:gap-6" role="list">
+                    {cards.map((card) => <li
+                        class:list={[
+                            'rounded-2xl p-6 sm:p-8 flex flex-col',
+                            card.featured
+                                ? 'bg-background text-foreground'
+                                : 'bg-primary-foreground/10 border border-primary-foreground/20'
+                        ]}
+                    >
+                        <h3 class="font-serif text-2xl lg:text-3xl mb-2">
+                            {card.title}
+                        </h3>
+                        <p class="font-sans text-xl mb-4">€{card.amount}</p>
+                        <p
+                            class:list={[
+                                'font-sans mb-8',
+                                card.featured
+                                    ? 'text-muted-foreground'
+                                    : 'text-primary-foreground/80'
+                            ]}
+                        >
+                            {card.text}
+                        </p>
+                        <a
+                            href={card.href}
+                            aria-label={card.label}
+                            class:list={[
+                                'mt-auto w-full',
+                                card.featured ? 'btn-primary' : 'btn-white'
+                            ]}
+                        >
+                            {card.url ? 'Choose' : 'Order by email'}
+                        </a>
+                    </li>)}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-16 sm:py-20 md:py-24 bg-background">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2
+                    class="font-serif text-3xl sm:text-4xl text-foreground mb-10 sm:mb-12"
+                >
+                    How it works
+                </h2>
+                <ol class="grid md:grid-cols-3 gap-8 md:gap-10" role="list">
+                    {steps.map((step, i) => <li
+                        class="border-t-2 border-primary pt-5"
+                    >
+                        <p class="font-serif text-2xl text-secondary mb-3">
+                            {i + 1}
+                        </p>
+                        <h3
+                            class="font-sans font-bold text-lg text-foreground mb-2"
+                        >
+                            {step.title}
+                        </h3>
+                        <p
+                            class="font-sans text-muted-foreground leading-relaxed"
+                        >
+                            {step.text}
+                        </p>
+                    </li>)}
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redeem -->
+    <section
+        id="redeem"
+        class="scroll-mt-16 py-16 sm:py-20 bg-secondary text-foreground"
+    >
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-serif text-3xl sm:text-4xl mb-6">
+                    Got a gift card?
+                </h2>
+                <p class="font-sans text-base sm:text-lg leading-relaxed mb-8">
+                    Lucky you. Book a free clarity call and tell me you have
+                    one. We'll talk about where you are, pick the package that
+                    fits, and I'll take the gift card off the price.
+                </p>
+                <div
+                    class="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-6"
+                >
+                    <a href="/intro-call" class="btn-primary"
+                        >Book a clarity call</a
+                    >
+                    <a href="/services" class="link-arrow"
+                        >See the packages <span aria-hidden="true">→</span></a
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 sm:py-20 md:py-24 bg-background">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="max-w-3xl mx-auto">
+                <h2
+                    class="font-serif text-3xl sm:text-4xl text-foreground mb-10 sm:mb-12"
+                >
+                    The small print, in normal words
+                </h2>
+                {faqs.map((faq) => <details
+                    class="group border-t border-border"
+                >
+                    <summary
+                        class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none"
+                    >
+                        <span class="font-sans font-bold text-foreground"
+                            >{faq.q}</span
+                        >
+                        <svg
+                            class="w-4 h-4 flex-shrink-0 text-primary transition-transform group-open:rotate-45"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                        >
+                            <path d="M8 2v12M2 8h12"></path>
+                        </svg>
+                    </summary>
+                    <p class="font-sans text-muted-foreground pb-6">{faq.a}</p>
+                </details>)}
+            </div>
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    /* Same flat offset block and tilt as the site's photo frames */
+    .gift-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        aspect-ratio: 8 / 5;
+        padding: 1.75rem;
+        border-radius: var(--radius-2xl);
+        background-color: var(--color-primary);
+        box-shadow: 0.875rem 0.875rem 0 var(--color-secondary);
+        rotate: -3deg;
+    }
+</style>
